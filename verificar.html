@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Verificación · Lumi Fit</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#000;color:#F6F8FC;font:16px/1.6 system-ui,sans-serif;text-align:center;padding:20px;box-sizing:border-box}
+a{color:#FACC15}
+</style>
+</head>
+<body>
+<p id="note">Comprobando que no eres un robot…</p>
+<div id="check"></div>
+<p><a id="back" hidden>Volver a Lumi Fit</a></p>
+<script>
+  // ?k= is the public Turnstile site key. The token only ever goes back to the app.
+  function onReady() {
+    var key = new URLSearchParams(location.search).get('k');
+    var note = document.getElementById('note');
+    if (!key) { note.textContent = 'Falta la configuración de la verificación.'; return; }
+    turnstile.render('#check', {
+      sitekey: key,
+      theme: 'dark',
+      callback: function (token) {
+        var link = 'lumifit://captcha?token=' + encodeURIComponent(token);
+        var back = document.getElementById('back');
+        back.href = link;
+        back.hidden = false;
+        note.textContent = 'Listo.';
+        location.href = link;
+      },
+    });
+  }
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onReady&render=explicit" async defer></script>
+</body>
+</html>
